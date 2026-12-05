@@ -273,7 +273,7 @@
     "offset": "158FC5",
     "kind": "dialog",
     "source": "[DEF] [NAM:0]は[N][PAL:2] ┌[TPL:1A]の本┘[PAL:0]を 読んでみた[NXT]",
-    "translation": "[DEF] [NAM:0] tried to read the[N][PAL:2] [TPL:1A] Guide[PAL:0].[NXT]"
+    "translation": "[DEF] [NAM:0] tried to read the[N][PAL:2] Robot Guide[PAL:0].[NXT]"
   },
   {
     "offset": "158FE0",
@@ -285,7 +285,7 @@
     "offset": "159063",
     "kind": "dialog",
     "source": "[DEF] [NAM:0]は[N][PAL:2] ┌[TPL:1A]の本┘[PAL:0]を 読みかえした[NXT]",
-    "translation": "[DEF] [NAM:0] reread the[N][PAL:2] [TPL:1A] Guide[PAL:0].[NXT]"
+    "translation": "[DEF] [NAM:0] reread the[N][PAL:2] Robot Guide[PAL:0].[NXT]"
   },
   {
     "offset": "15907F",
@@ -639,25 +639,25 @@
     "offset": "15A7B5",
     "kind": "dialog",
     "source": "[DEF]うーん[N]それは ちょっとちがうなあ[N][PAU:1E][PAL:2]でばがめ[PAL:0]というのは[N][PAL:2]のぞき見してる人のこと[PAL:0]を言うんだ[FIN]そのむかし 出っ齒の[N][PAL:2]イケダカメタロウ[PAL:0]という[N]女ぶろをのぞくのが好きな人がいて[N][PAU:1E]それで[DLY:9][PAL:2]でばがめ[DLY:0][PAL:0]と いうんだねえ˳[NXT]",
-    "translation": "[DEF]No, that is not quite[N]right. [PAU:1E][PAL:2]Debagame[PAL:0] means [PAL:2]a[N]person who secretly peeps[N]at others[PAL:0].[FIN]Long ago, a bucktoothed[N]man named [PAL:2]Ikeda Kametaro[PAL:0][N]loved peeking into the[N]women's bath.[FIN]That is supposedly how the[N]word [DLY:9][PAL:2]debagame[DLY:0][PAL:0] came to be.[NXT]"
+    "translation": "[DEF]No, that is not quite[N]right. [PAU:1E]A [PAL:2]Peeping Tom[PAL:0] is [PAL:2]a[N]person who secretly peeps[N]at others[PAL:0].[FIN]Long ago, Lady Godiva rode[N]through her town without[N]any clothes, and everyone[N]promised not to look.[FIN]But a tailor named [PAL:2]Tom[PAL:0][N]peeked! [PAU:1E]That is supposedly[N]how the name [DLY:9][PAL:2]Peeping Tom[DLY:0][PAL:0][N]came to be.[NXT]"
   },
   {
     "offset": "15A8AF",
     "kind": "dialog",
     "source": "[DEF][PAL:3]せんせーっ[N]しつもんが ありまーす[N][PAL:2]でばがめ[PAL:3]って なんですか?[N]出っ齒の カメのことですか?[NXT]",
-    "translation": "[DEF][PAL:3]Teacher! I have a[N]question! What does[N][PAL:2]debagame[PAL:3] mean? Is it a[N]bucktoothed turtle?[NXT]"
+    "translation": "[DEF][PAL:3]Teacher! I have a[N]question! What is a[N][PAL:2]Peeping Tom[PAL:3]? Is it a[N]little bird named Tom?[NXT]"
   },
   {
     "offset": "15A8ED",
     "kind": "dialog",
     "source": "[DEF][PAL:3]どひーっ そうなんですか[N][PAU:1E]いやあ とても勉強になりました[N]でも 後世に名前が残せて[N]カメタロウさん よかったですね˳[NXT]",
-    "translation": "[DEF][PAL:3]Wow, so that is the story![N][PAU:1E]I learned so much today.[N]At least Mr. Kametaro left[N]his name to posterity.[NXT]"
+    "translation": "[DEF][PAL:3]Wow, so that is the story![N][PAU:1E]I learned so much today.[N]At least Tom the tailor[N]left his name to history.[NXT]"
   },
   {
     "offset": "15A938",
     "kind": "dialog",
     "source": "[DEF][PAL:3]よいこの みなさん[N][PAL:2]でばがめ[PAL:3][PAU:1E]は わかりましたか?[N][PAU:28]さて お勉強は このくらいにして[N]お話に もどりましょう˳[END]",
-    "translation": "[DEF][PAL:3]All right, children. Do[N]you understand [PAL:2]debagame[PAL:3]?[N][PAU:28]That is enough study.[FIN]Let us return to our[N]story.[END]"
+    "translation": "[DEF][PAL:3]All right, children. Do[N]you understand what a[N][PAL:2]Peeping Tom[PAL:3] is?[PAU:28][FIN]That is enough studying.[N]Now, back to our story.[END]"
   },
   {
     "offset": "15AC0B",

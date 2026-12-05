@@ -585,7 +585,7 @@
     "offset": "05A9F5",
     "kind": "dialog",
     "source": "[DEF][TPL:2]おお [NAM:0]か[N]あいさつは 終わったか?[FIN]ん?この本か?これはな[N]アキハバラ家に 先祖代々伝わる[N][PAL:2][TPL:1A]の本[PAL:0]だよ[N]おまえに やろうと思ってな[FIN]まずは [TPL:1A]を作ることが[N]おまえの 最初の仕事だぞ[N]がんばって読んで 作ってごらん[FIN]さて···[PAU:28]とうさんは[N]郊外の家に もどるからな[N]困ったことがあったら[N]相談にきなさい[FIN]今日から ナギサくんは[N]お前の 助手になってくれるそうだ[N]助手を こまらせないよう[N]しっかり がんばるんだぞ˳[END]",
-    "translation": "[DEF][TPL:2]Ah, [NAM:0]. Did you finish[N]your introductions?[FIN]This is the [PAL:2][TPL:1A] Guide[PAL:0],[N]passed down in our family[N]for generations. It is[N]yours.[FIN]Your first task is to[N]build a [TPL:1A]. Study hard,[N]then try it.[FIN]I am returning to my house[N]outside town. Come see me[N]if you need advice.[FIN]Nagisa will be your[N]assistant from today. Work[N]hard, and do not give her[N]trouble.[END]"
+    "translation": "[DEF][TPL:2]Ah, [NAM:0]. Did you finish[N]your introductions?[FIN]This is the [PAL:2]Robot Guide[PAL:0],[N]passed down in our family[N]for generations. It is[N]yours.[FIN]Your first task is to[N]build a [TPL:1A]. Study hard,[N]then try it.[FIN]I am returning to my house[N]outside town. Come see me[N]if you need advice.[FIN]Nagisa will be your[N]assistant from today. Work[N]hard, and do not give her[N]trouble.[END]"
   },
   {
     "offset": "05AAF2",
@@ -706,7 +706,7 @@
     "offset": "05B195",
     "kind": "dialog",
     "source": "[DEF]実は今 ショコラ星は[N][PAL:2]ハッカー[PAL:0]と名のる軍団に[N]こうげきをうけ [PAU:1E]地表はやきつくされ[N]やむなくシェルターにのがれてます[FIN][TPL:E]それでですわね [PAU:1E]私のご先祖さまに[N][PAL:3]ミルフィ[PAL:0][PAU:1E]という方がいまして···[N][PAU:1E]あなたに[PAU:1E]お会いするようにと···[NXT]",
-    "translation": "[DEF]Planet Chocolat is under[N]attack by an army called[N]the [PAL:2]Hackers[PAL:0].[FIN]Our surface burned,[N]forcing us into shelters.[FIN][TPL:E]One of my ancestors was a[N]woman named [PAL:3]Mille[PAL:0]... She[N]told us to seek you out...[NXT]"
+    "translation": "[DEF]Planet Chocolat is under[N]attack by an army called[N]the [PAL:2]Hackers[PAL:0].[FIN]Our surface burned,[N]forcing us into shelters.[FIN][TPL:E]One of my ancestors was a[N]woman named [PAL:3]Milfie[PAL:0]... She[N]told us to seek you out...[NXT]"
   },
   {
     "offset": "05B22C",
@@ -718,7 +718,7 @@
     "offset": "05B269",
     "kind": "dialog",
     "source": "[DEF]あなた樣が [TPL:0]なるものを[N]持っているはずだから[N]その力を借りるよう [PAL:3]ミルフィ[PAL:0]樣は[N]ごゆいごんを 残されているのです[FIN]ハッカーは 強大な力を持つ[N][PAL:2]宇宙要塞[PAL:0]を 持っています[N]それを はかいする方法を知るために[N][TPL:0]が 必要となるのです[FIN][TPL:2]うむ···[N][PAU:1E]いきなり 信じられる話ではないな[FIN][TPL:15]ごもっともでございます[N]ですから とりあえずは[N]これを おわたししておきます[FIN]もし ご協力いただけるのでしたら[N]これを お使いください[N]これは ショコラ星にあなた樣を[N]ご案内いたします 乘物でございます[NXT]",
-    "translation": "[DEF]Mille's last words said[N]you would possess [TPL:0],[N]and that we should ask for[N]its power.[FIN]The Hackers command a[N]mighty [PAL:2]space fortress[PAL:0]. We[N]need [TPL:0] to learn how[N]to destroy it.[FIN][TPL:2]Hmm... This is difficult[N]to believe without[N]warning.[FIN][TPL:15]Entirely understandable.[N]For now, please accept[N]this.[FIN]If you choose to help us,[N]use it. This vehicle will[N]carry you to Planet[N]Chocolat.[NXT]"
+    "translation": "[DEF]Milfie's last words said[N]you would possess [TPL:0],[N]and that we should ask for[N]its power.[FIN]The Hackers command a[N]mighty [PAL:2]space fortress[PAL:0]. We[N]need [TPL:0] to learn how[N]to destroy it.[FIN][TPL:2]Hmm... This is difficult[N]to believe without[N]warning.[FIN][TPL:15]Entirely understandable.[N]For now, please accept[N]this.[FIN]If you choose to help us,[N]use it. This vehicle will[N]carry you to Planet[N]Chocolat.[NXT]"
   },
   {
     "offset": "05B38F",

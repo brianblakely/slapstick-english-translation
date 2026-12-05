@@ -64,6 +64,9 @@ const CONFIG_OPTION_LAYOUTS = new Map([
   ["01EA0B", { columns: 26, slots: [[9, 4], [15, 4]] }],
 ]);
 const CONFIG_BUTTON_OFFSET = "01EA27";
+// A prompt's cursor rows come from the COP 1C call that follows its text in
+// the event script (option count, first option row, jump table), not from
+// the Japanese layout: 08D99F's first option reaches row 2 only by wrapping.
 const DIALOG_CHOICE_LAYOUTS = new Map([
   ["01D122", { choices: 2, firstRow: 1 }],
   ["01D1F5", { choices: 2, firstRow: 1 }],
@@ -105,7 +108,7 @@ const DIALOG_CHOICE_LAYOUTS = new Map([
   ["08C7DB", { choices: 2, firstRow: 2 }],
   ["08C886", { choices: 2, firstRow: 0 }],
   ["08D143", { choices: 2, firstRow: 2 }],
-  ["08D99F", { choices: 2, firstRow: 1 }],
+  ["08D99F", { choices: 2, firstRow: 2 }],
   ["08E0C3", { choices: 2, firstRow: 2 }],
   ["08E377", { choices: 2, firstRow: 2 }],
   ["08EB2F", { choices: 2, firstRow: 2 }],

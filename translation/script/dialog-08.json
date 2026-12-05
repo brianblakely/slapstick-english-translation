@@ -117,7 +117,7 @@
     "offset": "0888BF",
     "kind": "dialog",
     "source": "[DEF][PAL:3]ほほほほっ[N]ごくろうだったわね ぼうや[N]最後のひとつが 見つからなくって[N]困ってたところだったのよ[FIN]この [TPL:0][PAL:3]は[N]我々 ハッカーが[N]大切に 使わせていただくわ[N][PAU:1E]ありがとうね [PAU:1E]ぼうや˳[PAL:0][END]",
-    "translation": "[DEF][PAL:3]Ho ho ho! Well done,[N]little boy. I was having[N]trouble finding the final[N]one.[FIN]We Hackers will put this[N][TPL:0] to very good use.[N][PAU:1E]Thank you, [PAU:1E]little boy.[PAL:0][END]"
+    "translation": "[DEF][PAL:3]Ho ho ho! Well done,[N]little boy. I was having[N]trouble finding the final[N]one.[FIN]We Hackers will put this[N][TPL:0][PAL:3] to very good use.[N][PAU:1E]Thank you, [PAU:1E]little boy.[PAL:0][END]"
   },
   {
     "offset": "088931",
@@ -712,7 +712,7 @@
     "offset": "08B903",
     "kind": "dialog",
     "source": "[DEF][PAL:3]  じっけん じっけん[N]  たのしーなーっ[N]  じっけん じっけん[N]  うれしいなあ[PAL:0]",
-    "translation": "[DEF][PAL:3]  Experiments,[N]experiments,[FIN]  oh, what fun![N]  Experiments,[N]experiments,[N]  joy for everyone![PAL:0]"
+    "translation": "[DEF][PAL:3]  Experiment, experiment,[N]  oh, what fun![N]  Experiment, experiment,[N]  joy for everyone![PAL:0]"
   },
   {
     "offset": "08BA02",
@@ -796,7 +796,7 @@
     "offset": "08C028",
     "kind": "dialog",
     "source": "[DEF][TPL:A]···なんだ この子供は[N]え?なに?[TPL:0]を[N]返せだと?[FIN]はっはっはっはっはっ[N]ちゃんちゃら おかしくて[N]ヘソで茶を わかしちまうぜ˳[NXT]",
-    "translation": "[DEF][TPL:A]...What's with this child?[N]What? Return [TPL:0]?[FIN]Ha ha ha ha ha! That's so[N]absurd I could boil tea on[N]my belly![NXT]"
+    "translation": "[DEF][TPL:A]...What's with this child?[N]What? Return [TPL:0]?[FIN]Ha ha ha ha ha! Oh, that's[N]the funniest thing I've[N]ever heard! I think I[N]pulled something![NXT]"
   },
   {
     "offset": "08C074",
@@ -935,7 +935,7 @@
     "offset": "08CF37",
     "kind": "dialog",
     "source": "[DEF][TPL:15]なんと![PAU:1E][NAM:0]樣が[N]赤いクジを 引いてしまわれたとは![FIN]しかし これもきっと[N]ミルフィ樣の おみちびき···[N][PAU:1E]なにとぞ 姫のことをたのみます[FIN]不自由なさいますと いけません[N]これで おしたくをととのえください[N]道具屋でしたら[N]居住区の 與の方にございます[FIN][N] [NAM:0]は[N][PAL:2] 5000トロン[PAL:0]を もらった![FIN]それと [PAL:2]研究所の倉庫[PAL:0]を[N]開けさせましょう[N]必要なものが ございましたら[N]ご自由に お使いください˳[END]",
-    "translation": "[DEF][TPL:15]What?![PAU:1E] [NAM:0] drew the red[N]ticket?![FIN]But surely this too is[N]Mille's guidance... [PAU:1E]Please[N]take care of the princess.[FIN]You must be properly[N]equipped. Use this to make[N]preparations.[FIN]The item shop is at the[N]rear of the living[N]quarters.[FIN][N] [NAM:0] received[N][PAL:2] 5000 tron[PAL:0]![FIN]I shall also open the[N][PAL:2]laboratory storehouse[PAL:0]. Use[N]anything you require.[END]"
+    "translation": "[DEF][TPL:15]What?![PAU:1E] [NAM:0] drew the red[N]ticket?![FIN]But surely this too is[N]Milfie's guidance...[N][PAU:1E]Please take care of the[N]princess.[FIN]You must be properly[N]equipped. Use this to make[N]preparations.[FIN]The item shop is at the[N]rear of the living[N]quarters.[FIN][N] [NAM:0] received[N][PAL:2] 5000 tron[PAL:0]![FIN]I shall also open the[N][PAL:2]laboratory storehouse[PAL:0]. Use[N]anything you require.[END]"
   },
   {
     "offset": "08D02E",
@@ -1049,7 +1049,7 @@
     "offset": "08D99F",
     "kind": "dialog",
     "source": "[DEF]用意は ととのいましたか?[N]よろしければ ご案内しますが··· ばっちりさ[N] まだまだ",
-    "translation": "[DEF]Are you ready to go?[N] All set[N] Not yet"
+    "translation": "[DEF]Are you all ready to go?[N]If so, I will guide you...[N] All set[N] Not yet"
   },
   {
     "offset": "08D9D0",
@@ -1379,7 +1379,7 @@
     "offset": "08EF83",
     "kind": "dialog",
     "source": "[DEF]うわさは 聞いたよ[N]君 未開の星から来たんだって?[N]未開の星では 刀をさした[N]おさむらいが步いてるって ほんと?[END]",
-    "translation": "[DEF]I heard the rumor. You[N]came from an undeveloped[N]planet? Do samurai with[FIN]swords really walk around[N]there?[END]"
+    "translation": "[DEF]I heard the rumor. You[N]came from an undeveloped[N]planet?[FIN]Do cowboys with[N]six-shooters really ride[N]around there?[END]"
   },
   {
     "offset": "08EFC8",
@@ -1475,7 +1475,7 @@
     "offset": "08F6F8",
     "kind": "dialog",
     "source": "[DEF][TPL:3]どうだい この宇宙船は?[N]メタルアイアン号ってえんだ[N]このオレ樣の宇宙船よ![FIN]話せば 長くなるがよ[N]オレは ちょいと 商売で失敗してな[N]こいつを ショコラ星に[N]借金のカタに おさえられてたのさ[FIN]だが ショコラ星のやつらに[N]ある星の ある少年の行動を[N]報告すれば この船を返してやるって[N]言われてな[FIN]そう[PAU:28] おまえを見張れってな[N][PAU:1E]なに?コソどろにしか見えなかった?[N][PAU:1E]ま·まあ あれは 言うなれば[N]サイドビジネス···だな˳[END]",
-    "translation": "[DEF][TPL:3]What do you think of this[N]ship? She's the Metal[FIN]Iron, and she belongs to[N]me![FIN]It's a long story, but one[N]of my business deals[N]failed, and Chocolat[N]seized the ship as[FIN]collateral for my debts.[FIN]They offered to return her[N]if I reported the actions[N]of a certain boy on a[N]certain planet.[FIN]Yes, [PAU:28]they told me to watch[N]you. [PAU:1E]What? I only looked[N]like a thief?[FIN][PAU:1E]W-well, call that my side[N]business.[END]"
+    "translation": "[DEF][TPL:3]What do you think of this[N]ship?[FIN]She's the Metal Iron, and[N]she belongs to me![FIN]It's a long story, but one[N]of my business deals[N]failed.[FIN]Chocolat seized the ship[N]as collateral for my[N]debts.[FIN]They offered to return her[N]if I reported the actions[N]of a certain boy on a[N]certain planet.[FIN]Yes, [PAU:28]they told me to watch[N]you. [PAU:1E]What? I only looked[N]like a thief?[FIN][PAU:1E]W-well, call that my side[N]business.[END]"
   },
   {
     "offset": "08F803",

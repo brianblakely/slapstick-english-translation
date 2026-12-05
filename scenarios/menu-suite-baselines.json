@@ -9,42 +9,42 @@
     "machine-create-player-catalog": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "9a3eae1607fb58dbd2c22d88508427f0c946a8c52c64bb031e7c6aec49e8c8b9"
+      "rgbSha256": "ca4fac325cca26b6f58acaf3e72451ff70e87dded088cc00cfda7f2afa370070"
     },
     "machine-create-robot-catalog": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "d6f1ee870cff72be66415813d957fd3ab179256485a8720377144df32ef4ef76"
+      "rgbSha256": "2cd87e5c89e51231b6c2ce3aeca8e18a8cc7b4706fc4e114dcf80817fd87f23e"
     },
     "machine-create-result": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "cd830e4e7d41837d273f6116a12d3a8a4ea19b386a5e15d0144efaa5606c0e23"
+      "rgbSha256": "8621414d48b60f60ef94db68cdc044b272dedadf83b71419368dc52292c5fe90"
     },
     "machine-create-never-mind": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "b437c4f08bb18182a146af9fdcbddee7460b32c96aa390302e9c4d6801a64d9e"
+      "rgbSha256": "b100c9437b938dd0828d41c2a6bc8ec50becee42d94906467e77ea2f6702f213"
     },
     "machine-combine-inventory": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "8cc0bd4ef49dfb29997d60e57ae763286d642e2b87cd7b82b42f084a4e26bb20"
+      "rgbSha256": "6e1516f13f7809a3d3ad6444324c4738e655fd5985c76817ab3e40f76adca2dc"
     },
     "machine-combine-result": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "438cc010bfadcc34fffd91038ef831286ed5ede3bfadf1f87eb2053428b67e2f"
+      "rgbSha256": "cc4121e918e799a324356cef412660bc9e331150c4e0de64131b2ce4f1ff46bc"
     },
     "machine-recycle-inventory": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "1637e2bba390b42742a24966108d7be1fb58c0e1b6424bf002910014935e34d8"
+      "rgbSha256": "8a6129243d60bd61b9119a46ae6cf59767d9124d403409e16aa83582911067bb"
     },
     "machine-recycle-result": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "a7ae2a5e785b1528539c3e64e6d08e6df6546f00779d742a40cffd83196da91b"
+      "rgbSha256": "79d24900afcc8f2b71d79d26be870c5d3963cae82a4739f5a20b4df6592ab055"
     },
     "machine-maintenance-robots": {
       "width": 256,
@@ -54,12 +54,12 @@
     "machine-maintenance-confirmation": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "d6afba6f213140b2cabc3eca5e2b51165fc829b9edf4cd637a05fbe0f8f581d2"
+      "rgbSha256": "0b72eefa8f73d64a29599513a7d2cc18650ed713726703bd0450c8e29afa42ee"
     },
     "machine-maintenance-result": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "521b1b44eb28dfc6d82bb4bb37f1491896c7feb4d4f34c28de72db6bec6ff3c6"
+      "rgbSha256": "b909a449625c52661b95c9155c5b2921370657dcb6fe7a78259a35ab59c543d7"
     },
     "machine-program-robots": {
       "width": 256,
@@ -79,7 +79,7 @@
     "machine-program-combos": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "84c1c5cd5f34b8534858e1942113040f3153bece15accef1237de738f4cc5b89"
+      "rgbSha256": "017ee9daae186ea8ca37ee06ad50433d7969bdbac3f1ce066452ba05d628977a"
     },
     "machine-exit-result": {
       "width": 256,
@@ -124,7 +124,7 @@
     "build-complete-result": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "61bc6febcb8a86b7c4d500b10898b32e035d4f4c07946617e70440072a8d3e2a"
+      "rgbSha256": "0bd74fb27af76d0eb92c408825f1ce26935d88a2a317e10e39b57d543f67fb13"
     },
     "main-overview-populated": {
       "width": 256,
@@ -134,22 +134,22 @@
     "main-equipment-player": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "0ddcc332d794fb2baf08125389abec9a69a332bfc6769c121ff9bd1194e9dd53"
+      "rgbSha256": "de14a0d80c8a0b4b82a99b6f6bc38a23cc545df337756a4c60ea229e0efede71"
     },
     "main-equipment-player-held": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "cb3aa3cdd2e3c36475c7e40b045825f2563fb32c285af40086d756066886e533"
+      "rgbSha256": "6af15728ce64137201a385f4cabfef51dd2681760d7f7f5fd9bc14517cefce1a"
     },
     "main-equipment-player-equipped": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "50df56dda982bd16d413889cb3fb9eb19c760282f4042ac83e67676e95dcb693"
+      "rgbSha256": "e3da71a70d0f1cce78b9d2054d90538a685f69885f92c2f74530850dfab27731"
     },
     "main-equipment-reorder": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "2a4c31e995a07dd3841caa342f80a6334e2cd055a0f3224596f9ffa93455180b"
+      "rgbSha256": "206759d8107c2455c8dd19f67c63a42867d64dbd33b392815bbb248967801534"
     },
     "main-equipment-robot": {
       "width": 256,
@@ -159,7 +159,7 @@
     "main-combos": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "9f16bba1d87d4081fb22f85127f9dee4c2da1e7a38c013b79f065cd0ee4e8c10"
+      "rgbSha256": "7dc0971366fc01b9c26b2303ce31ed50b61deb69c363f1357fd647e70b62f17c"
     },
     "main-status-player": {
       "width": 256,
@@ -174,17 +174,17 @@
     "main-status-robot": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "4b0913d609c4a45e10544a97e669d8733a6e95c1772b02e0facb5f4872745575"
+      "rgbSha256": "2e621ddd2059c143a332bb15377f9a0b34f69983990085d9f01c78918a0ac366"
     },
     "main-status-robot-2": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "05a102397ef69fec8c44cb6e745615596ae2ce076cf7d4dc5e82edfbf459f382"
+      "rgbSha256": "00f2179cc489b2ca6f596d97feef51eb7ce959a7b88e5e217d954dfc6a136654"
     },
     "main-status-robot-3": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "fcafa811c35af66b3ae9dc4d6e2867a4c5da95d90fb25976720996c648edffbe"
+      "rgbSha256": "a00c8aae123b5df6a8cb9b1afc3d0c3cb6aaaa4297df763902a60d6282635748"
     },
     "main-config": {
       "width": 256,

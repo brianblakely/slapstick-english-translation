@@ -60,6 +60,36 @@ const RUST_OFF_MENU_TILE_OFFSETS = [0x0cab10, 0x0cad10, 0x0cad30];
 const RUST_OFF_SPRITE_SOURCE_SHA256 = "97ff7540f814f4449732da23ea59ed249807f83946abaf7c29f87a94b4b0f08f";
 const RUST_OFF_MENU_SOURCE_SHA256 = "ee9f1ab5dcff863fdb65279ba886b4d59bf58f3c949404a2764e4ac276c9e54e";
 const RUST_OFF_LABEL_TARGET_SHA256 = "f64f2eff455ae73ea47b403d67b988c1c511160fabc9c105621037f26fe2c8a2";
+const SCRAP_ICONS_PATH = path.resolve("assets/graphics/scrap-number-icons.json");
+// The item sheet: 256 uncompressed 4bpp tiles, 16 per row, which the menus
+// load as background tiles $100-$1FF. Each 16x16 item icon is four of them.
+const ITEM_SHEET_START = 0x0c9310;
+const ITEM_SHEET_FIRST_TILE = 0x100;
+// Scrap A, Scrap B, and Scrap 1-10 are items 102-113. All twelve draw this
+// one icon (top-left, top-right, bottom-left, bottom-right) in palette 6 with
+// priority.
+const SCRAP_FIRST_ITEM_ID = 102;
+const SCRAP_ICON_SHEET_TILES = [0xae, 0xaf, 0xbe, 0xbf];
+const SCRAP_ICON_ATTRIBUTES = 0x3800;
+const SCRAP_ICON_SOURCE_SHA256 = "44e0b20b3761c33a2837116478c1ee3a60eee6ed99c795221289cf9ea9ccd6e0";
+// The last three icon cells of the sheet's fourth icon row are blank and no
+// item draws them. Each tile takes one scrap's numbered bottom-right corner.
+const SCRAP_NUMBER_SHEET_TILES = [
+  0x6a, 0x6b, 0x6c, 0x6d, 0x6e, 0x6f,
+  0x7a, 0x7b, 0x7c, 0x7d, 0x7e, 0x7f,
+];
+const SCRAP_NUMBER_TILES_TARGET_SHA256 = "35fbe12d54a78e24abc7c3da3f4797cc94c96ed85b56f31e4c9da2a1ba5ca7b5";
+// One four-word tilemap per item ID, Quintet LZ compressed. Map 0's resource
+// header at 0x0C80AE loads it to $7E:3000; that header holds the stream's
+// only pointer.
+const ITEM_ICON_TILEMAPS_START = 0x0103ba;
+const ITEM_ICON_TILEMAPS_END = 0x010770;
+const ITEM_ICON_TILEMAPS_SHA256 = "7c973726e3b450d2fd5add4bc9e5d82a3d858ff48d6c0e1f20dbc9af2c7d9d42";
+const ITEM_ICON_TILEMAPS_POINTER = 0x0c80b2;
+// Twelve distinct scrap tilemaps compress 21 bytes past the stock slot, so
+// the stream moves to the lower, non-text half of expanded bank D8.
+const ITEM_ICON_TILEMAPS_TARGET = 0x180100;
+const ITEM_ICON_TILEMAPS_SLOT_LENGTH = 0x400;
 const DIALOG_BASE_MODE_COMMANDS = new Set(["NAM", "TBL", "NUM", "STR", "DEC", "TPL", "E2"]);
 // Two-byte glyphs kept from the stock 12-pixel sheet: two blank spacer cells,
 // and the equipment "Lv" mark with its 1-9 numerals.
@@ -171,6 +201,7 @@ const menuFont = JSON.parse(await readFile(MENU_FONT_PATH, "utf8"));
 validateMenuFont(menuFont);
 const menuExitIcon = JSON.parse(await readFile(MENU_EXIT_ICON_PATH, "utf8"));
 const rustOffIcon = JSON.parse(await readFile(RUST_OFF_ICON_PATH, "utf8"));
+const scrapIcons = JSON.parse(await readFile(SCRAP_ICONS_PATH, "utf8"));
 const sourceRom = await readFile(sourceFilename);
 if (sourceRom.length !== SOURCE_SIZE) {
   throw new Error(`Expected a ${SOURCE_SIZE}-byte unheadered ROM, got ${sourceRom.length} bytes`);
@@ -411,6 +442,7 @@ installBattleMissGlyphs(targetRom);
 installConsoleFont(targetRom);
 installMenuExitIcon(targetRom, menuExitIcon);
 installRustOffIcon(targetRom, rustOffIcon);
+installScrapNumberIcons(targetRom, scrapIcons);
 installConsoleEquipmentIconTable(targetRom);
 installConsoleEquipmentLabelTable(targetRom);
 installInterpreterHooks(targetRom);
@@ -1236,6 +1268,111 @@ function installRustOffIcon(rom, icon) {
   bottomRight.copy(rom, RUST_OFF_SPRITE_TILE_OFFSETS[3]);
   bottomLeft.copy(rom, RUST_OFF_MENU_TILE_OFFSETS[1]);
   bottomRight.copy(rom, RUST_OFF_MENU_TILE_OFFSETS[2]);
+}
+
+function installScrapNumberIcons(rom, asset) {
+  // The twelve scraps share one icon, so the item screens tell Scrap 3 from
+  // Scrap 7 only by the name under the cursor. Give each its letter or number
+  // in the bottom-right corner. That corner is one tile, so every scrap keeps
+  // the three stock tiles and gets a fourth of its own.
+  const sheetTile = (buffer, tile) => {
+    const start = ITEM_SHEET_START + tile * 0x20;
+    return buffer.subarray(start, start + 0x20);
+  };
+  const stockTiles = SCRAP_ICON_SHEET_TILES.map((tile) => sheetTile(sourceRom, tile));
+  if (sha256(Buffer.concat(stockTiles)) !== SCRAP_ICON_SOURCE_SHA256) {
+    throw new Error("Unexpected scrap item-screen tiles");
+  }
+  for (const tile of SCRAP_NUMBER_SHEET_TILES) {
+    if (!sheetTile(sourceRom, tile).every((byte) => byte === 0)) {
+      throw new Error(`Item sheet tile ${tile.toString(16)} is not blank`);
+    }
+  }
+
+  if (!Array.isArray(asset.icons) || asset.icons.length !== SCRAP_NUMBER_SHEET_TILES.length) {
+    throw new Error(`Expected ${SCRAP_NUMBER_SHEET_TILES.length} numbered scrap icons`);
+  }
+  const numberTiles = asset.icons.map((entry, index) => {
+    const description = `Scrap icon ${index + 1} (${entry.item})`;
+    if (entry.itemId !== SCRAP_FIRST_ITEM_ID + index) {
+      throw new Error(`${description} must belong to item ${SCRAP_FIRST_ITEM_ID + index}`);
+    }
+    const icon = { width: asset.width, height: asset.height, pixels: entry.pixels };
+    validateIndexedIcon(icon, description);
+    for (const [quadrant, stockTile] of stockTiles.slice(0, 3).entries()) {
+      if (!indexedIconTile(icon, quadrant).equals(stockTile)) {
+        throw new Error(`${description} must keep the stock art outside its bottom-right tile`);
+      }
+    }
+    return indexedIconTile(icon, 3);
+  });
+  if (new Set(numberTiles.map((tile) => tile.toString("hex"))).size !== numberTiles.length) {
+    throw new Error("Two scraps have the same numbered tile");
+  }
+  if (sha256(Buffer.concat(numberTiles)) !== SCRAP_NUMBER_TILES_TARGET_SHA256) {
+    throw new Error("Numbered scrap tiles do not match the pinned art");
+  }
+
+  const tilemaps = expandQuintetLz(
+    sourceRom,
+    ITEM_ICON_TILEMAPS_START,
+    ITEM_ICON_TILEMAPS_END - ITEM_ICON_TILEMAPS_START,
+  );
+  if (tilemaps.length !== 0x800 || sha256(tilemaps) !== ITEM_ICON_TILEMAPS_SHA256) {
+    throw new Error("Unexpected item icon tilemaps at 0x0103BA");
+  }
+  const stockPointer = sourceRom.subarray(ITEM_ICON_TILEMAPS_POINTER, ITEM_ICON_TILEMAPS_POINTER + 3);
+  if (!stockPointer.equals(packMapResourcePointer(ITEM_ICON_TILEMAPS_START))) {
+    throw new Error("Unexpected item icon tilemap pointer at 0x0C80B2");
+  }
+  for (let offset = 0; offset < tilemaps.length; offset += 2) {
+    const sheetIndex = (tilemaps.readUInt16LE(offset) & 0x3ff) - ITEM_SHEET_FIRST_TILE;
+    if (SCRAP_NUMBER_SHEET_TILES.includes(sheetIndex)) {
+      throw new Error(`Item ${offset >>> 3} already draws sheet tile ${sheetIndex.toString(16)}`);
+    }
+  }
+
+  const tilemapWord = (tile) => SCRAP_ICON_ATTRIBUTES | (ITEM_SHEET_FIRST_TILE + tile);
+  for (const [index, numberTile] of numberTiles.entries()) {
+    const itemId = SCRAP_FIRST_ITEM_ID + index;
+    for (const [quadrant, tile] of SCRAP_ICON_SHEET_TILES.entries()) {
+      if (tilemaps.readUInt16LE(itemId * 8 + quadrant * 2) !== tilemapWord(tile)) {
+        throw new Error(`Item ${itemId} does not draw the stock scrap icon`);
+      }
+    }
+    const sheetIndex = SCRAP_NUMBER_SHEET_TILES[index];
+    tilemaps.writeUInt16LE(tilemapWord(sheetIndex), itemId * 8 + 6);
+    numberTile.copy(rom, ITEM_SHEET_START + sheetIndex * 0x20);
+  }
+
+  const compressed = compactQuintetLz(tilemaps);
+  if (compressed.length > ITEM_ICON_TILEMAPS_SLOT_LENGTH) {
+    throw new Error(
+      `Item icon tilemaps need ${compressed.length} bytes but have ${ITEM_ICON_TILEMAPS_SLOT_LENGTH}`,
+    );
+  }
+  const expanded = expandQuintetLz(compressed, 0, compressed.length);
+  if (!expanded.equals(tilemaps)) throw new Error("Item icon tilemap compression did not round-trip");
+  const slotEnd = ITEM_ICON_TILEMAPS_TARGET + ITEM_ICON_TILEMAPS_SLOT_LENGTH;
+  if (!rom.subarray(ITEM_ICON_TILEMAPS_TARGET, slotEnd).every((byte) => byte === 0xff)) {
+    throw new Error("Item icon tilemaps do not occupy free expanded ROM");
+  }
+  compressed.copy(rom, ITEM_ICON_TILEMAPS_TARGET);
+  packMapResourcePointer(ITEM_ICON_TILEMAPS_TARGET).copy(rom, ITEM_ICON_TILEMAPS_POINTER);
+}
+
+function packMapResourcePointer(pcOffset) {
+  // Map resource headers pack each pointer as low byte, high byte, bank. The
+  // loader at $84:8EBE forms a selector from bank * 2 plus the high byte's top
+  // bit, and keeps the other 15 bits as the address. Selectors 0-11 name the
+  // upper halves of banks 8C-97; selector 12 and up name the lower halves of
+  // banks C0 onward. Only the latter form is needed here.
+  const address = pcOffset & 0xffff;
+  const selector = (pcOffset >>> 16) + 12;
+  if (address >= 0x8000 || selector > 0x73) {
+    throw new Error(`Cannot pack ${pcOffset.toString(16)} as a map resource pointer`);
+  }
+  return Buffer.from([address & 0xff, (address >>> 8) | ((selector & 1) << 7), selector >>> 1]);
 }
 
 function validateIndexedIcon(icon, description) {

@@ -14,6 +14,7 @@ keep recurring names and terms consistent across independently edited banks.
 | トロン | tron | Currency; lowercase in prose. |
 | 迷いの森 | Lost Woods | Forest containing the hidden spaceship and later the manor. |
 | カメレオングラス | Chameleon Glasses | Equipment used to reveal invisible objects. |
+| サイバージャック | Cyberjack | Gear that lets its wearer enter computers. One word, never “Cyber Jack”; `CYBRJACK` in menus. |
 | ペッパー | Dr. Pepper | The inventor; preserves the Japanese name joke. |
 | クロガネ | Ebony | A white cat whose Japanese name means “black steel.” |
 | カール | Chex | Cheese-puff reference that also reads naturally as a name. |
@@ -21,8 +22,8 @@ keep recurring names and terms consistent across independently edited banks.
 | ティラミス | Tiramisu | Italian dessert. |
 | フラボノ | Dentyne | Chewing-gum reference. |
 | ポロン | Debbie | Snack-brand localization. |
-| ラスク | Biscotte | Twice-baked bread reference. |
-| ミルフィ | Mille | Short for mille-feuille. |
+| ラスク | Biscotti | Italian twice-baked cookie; the Japanese name means “rusk”. |
+| ミルフィ | Milfie | Short for mille-feuille; the Japanese reads “mee-roo-fee”. |
 | ポリンキー伯爵 | Count Chocula | Preserves the food-brand and vampire joke. |
 | じいや | Jeeves | Elderly butler/caretaker. |
 | ナギサ | Nagisa | Researcher. |
@@ -30,12 +31,14 @@ keep recurring names and terms consistent across independently edited banks.
 | ローズ | Rose | Mayor’s secretary. |
 | コテツ | Kotetsu | Shady trader and reluctant ally. |
 | ブラックモア | Blackmore | Hacker commander on Bliss. |
-| ナポレオン | Newton | Biscotte and Gateau’s robot. |
+| ナポレオン | Newton | Biscotti and Gateau’s robot. |
 | イゴール | Igor | Count Chocula’s servant and builder. |
 | ドクターG | Doctor G | Chocolat scientist. |
 | 助手A | Assistant A | Doctor G’s assistant. |
 | マームラナ | Mamurana | The mechanical doll in the Clock Tower. |
 | にげちゃだめよーんプログラム | No-Escape Program | Blackmore’s deliberately silly punishment program. |
+| でばがめ (出歯亀) | Peeping Tom | Both words capitalized. Never “peeping creep” or “debagame”; the bank 15 lesson retells the Peeping Tom of Coventry legend in place of the Japanese etymology. |
+| ロボット | robot | Common noun, lowercase mid-sentence. The `[TPL:1A]` template prints it; type “Robot” out only in titles such as the Robot Guide. |
 
 Interface terms use `ENERGY`, `ATTACK`, `DEFENSE`, `RUN`, `LV`, `PROGRAM
 POINTS`, `COMBO MOVES`, and `M` consistently across dialogue and menus.

@@ -302,10 +302,55 @@ icon/name pairing, plus icon/level/name order wherever separate table calls are
 used.
 
 The equipment glyphs occupy console character codes `0x3B` through `0x47`,
-which were unused kana in the English script. Their one-color 8x8 silhouettes
-are reductions of the level-1 Sword, Axe, Blade, Hammer, Celtis/Stone, Punch,
-Blow, Shot, Laser, Bomb, Shield, Empty Pack, and Boots art from the
+which were unused kana in the English script. They are hand-drawn, one-color
+pictograms, mostly solid silhouettes, because thin outlines turn to noise at
+this size. Each is drawn from its family's level-1 art (Sword, Axe, Blade,
+Hammer, Celtis/Stone, Punch, Blow, Shot, Laser, Bomb, Shield, Empty Pack, and
+Boots) in the
 [Robotrek equipment compendium](https://www.thesupersnes.tv/compendium/robotrek/equipment/).
+The status and catalog screens show an item's sprite on the same screen as its
+glyph, so a glyph keeps that sprite's pose and the feature that identifies it:
+
+- The sword points to the upper right over a narrow guard.
+- The blade points to the upper left over a guard as wide as the cell allows.
+  The wide cross handle is what sets its sprite apart from the sword's.
+- The axe and the hammer run from the lower left to the upper right. The
+  hammer's head is a slanted block centered on its handle.
+- The stone is the upright mallet: two heavy end caps joined by a thinner bar.
+- Punch is a glove, and Blow is a shorter glove over a nozzle and a
+  three-tongued jet.
+- Both guns aim left, the shield keeps its border, and the boot points left.
+
+Two sprites do not survive the reduction, so those glyphs are the plainest
+picture of the family instead: a round fused bomb rather than the sprite's ball
+on a stand, and a bag with a handle for the pack.
+
+A glyph has one ink color. In the menu palettes color 2 is white beside the
+gray ink but a darker blue beside the blue ink, so a second tone would not
+render consistently, and tone cannot separate a glyph's parts the way the
+sprites do. Three rules follow from that:
+
+- A blade keeps its full width down to the guard. Two-tone icons, such as the
+  equipment icons of the SNES Final Fantasy games, narrow the blade to a
+  one-pixel neck there and part it from the guard with a dark pixel. In one
+  color that neck reads as a chip out of the blade.
+- The sword, the blade, and the hammer each mirror exactly about their own
+  diagonal, and the stone, the shield, and the pack about the middle column. A
+  diagonal shape can only mirror exactly at an odd width, so the blades are
+  three pixels wide and the guards, the grips, and the hammer's handle are
+  one. The axe is not symmetric, and its handle is two pixels wide like the
+  font's diagonal strokes.
+- Small interior details stay, such as the laser's lens and the bomb's
+  highlight. They are what make those shapes read as objects rather than
+  blobs.
+
+The glyph is often the only thing that tells two families apart. Metal Sword
+and Metal Axe both display as `METAL`, and Heavy Stone and Heavy Shield both
+display as `HEAVY`, and the battle menu shows no other picture of the weapon.
+Every glyph therefore has to differ plainly from the other twelve and from the
+font's letters. The shield stays hollow for that reason, because a filled
+shield is too close to the mallet.
+
 Each glyph uses only columns 0–6 and rows 0–6 of its 8x8 cell, the menu font's
 capital height and baseline, leaving the right column and bottom row blank for
 separation from adjacent text.
@@ -410,6 +455,43 @@ existing palette entries, and writes those two tiles to both copies.
 `assets/graphics/rust-off-icon.json` holds the whole icon as palette indices;
 the builder verifies the stock tile digests, checks that the asset's top half
 still encodes to the stock tiles, and pins the encoded label digest.
+
+Scrap A, Scrap B, and Scrap 1-10 (items 102-113) share one icon in the stock
+game, so the item screens tell them apart only by the name under the cursor.
+The build gives each its letter or number in white on a dark backing in the
+icon's bottom-right corner. Two tables are involved:
+
+- The item sheet is 256 uncompressed 4bpp tiles at PC `0x0C9310`, 16 per row.
+  The menus upload all of it to background tiles `$100`-`$1FF` (the DMA at
+  `$87:EF32`), and the item shop's map header loads it the same way. The scrap
+  icon is tiles `AE`, `AF`, `BE`, and `BF`.
+- A Quintet LZ stream at PC `0x0103BA` expands to `0x800` bytes at `$7E:3000`:
+  four tilemap words (top-left, top-right, bottom-left, bottom-right) for each
+  of 256 item IDs. The drawing code at `$89:F85E` reads it. All twelve scraps
+  hold `39AE 39AF 39BE 39BF`.
+
+The corner is one tile, so each scrap keeps the three stock tiles and gets a
+bottom-right tile of its own. The twelve new tiles fill the last three icon
+cells of the sheet's fourth icon row (`6A`-`6F` and `7A`-`7F`), which are blank
+and which no item draws. Twelve distinct tilemaps compress to 971 bytes, 21
+more than the stock stream's slot, so the build writes the recompressed stream
+to PC `0x180100`, in the lower half of expanded bank D8 that relocated text
+never uses, and repoints it.
+
+The stream's only pointer is in map 0's record of the map resource header list
+at PC `0x0C8000` (`$8C:8000`). A record is a map ID word, then commands until a
+zero byte; command `20` loads tilemaps and takes four parameter bytes and a
+pointer. Pointers there are packed as low byte, high byte, bank, and the loader
+at `$84:8EBE` unpacks them: bank times two plus the high byte's top bit selects
+a half-bank, and the other 15 bits are the address. Selectors 0-11 are the
+upper halves of banks 8C-97, and selector 12 upward are the lower halves of
+banks C0 upward. The stock pointer at PC `0x0C80B2` is `BA 83 06`
+(`$C1:03BA`); the build stores `00 01 12` (`$D8:0100`).
+
+`assets/graphics/scrap-number-icons.json` holds all twelve icons as palette
+indices. The builder verifies the stock tile, tilemap, and pointer bytes,
+checks that each icon keeps the stock art outside its bottom-right tile, and
+pins the digest of the twelve encoded tiles.
 
 The validator also checks every literal console line against its active `BOX`,
 plus the complete item-name, machine-option, main-caption, and battle-target

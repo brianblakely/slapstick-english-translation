@@ -33,15 +33,19 @@ The Japanese name may refer to a pastry or the show
 "Little Pollon." "Debbie" preserves the snack-brand
 naming theme in English.
 
-## ラスク Rusk Biscotte
-This is similar to biscotti. "Biscotte" preserves
-the baked-bread reference while reading as a name.
+## ラスク Rusk Biscotti
+A rusk is a twice-baked bread. "Biscotti," the
+Italian twice-baked cookie, keeps that reference
+while reading as a name, and sits well beside the
+Italian "Tiramisu".
 
-## ミルフィ Mirufi
+## ミルフィ Mirufi Milfie
 This is in reference to the french pastry
 "mille-feuille". Also used for as a girl's name
 in other Japanese fiction. Pokemon translated
 this as "Miette," the french word for "crumb".
+"Milfie" keeps the sound of the Japanese name,
+which reads "mee-roo-fee".
 
 ## ポリンキーはくしゃく Count Chocula
 This is a Dracula-like count named for a snack.

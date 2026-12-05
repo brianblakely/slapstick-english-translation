@@ -207,13 +207,13 @@
     "offset": "068F3F",
     "kind": "dialog",
     "source": "[DF2]あなた樣は[N][NAM:0]樣でいらっしゃいますね?[N][PAU:3C]なんという ぐうぜん![N]これも ミルフィ樣のおみちびき![FIN][JMP:&string_068FC3]",
-    "translation": "[DF2]You are [NAM:0], are you[N]not? [PAU:3C]What an extraordinary[N]coincidence![FIN]Surely Mille guided us[N]here![FIN]...[PAU:3C]There are too many eyes[N]here. Let us go elsewhere[N]and discuss this in[N]detail.[DLY:0][END]"
+    "translation": "[DF2]You are [NAM:0], are you[N]not? [PAU:3C]What an extraordinary[N]coincidence![FIN]Surely Milfie guided us[N]here![FIN]...[PAU:3C]There are too many eyes[N]here. Let us go elsewhere[N]and discuss this in[N]detail.[DLY:0][END]"
   },
   {
     "offset": "068F7C",
     "kind": "dialog",
     "source": "[DF2]あなた樣は[N][NAM:0]樣でいらっしゃいますね[N][PAU:1E]いえ 姿を変えても私にはわかります[N][PAU:3C]これも ミルフィ樣のおみちびき![FIN][JMP:&string_068FC3]",
-    "translation": "[DF2]You are [NAM:0], are you[N]not? No disguise can fool[N]these old eyes.[FIN][PAU:3C]Surely Mille guided us[N]here![FIN]...[PAU:3C]There are too many eyes[N]here. Let us go elsewhere[N]and discuss this in[N]detail.[DLY:0][END]"
+    "translation": "[DF2]You are [NAM:0], are you[N]not? No disguise can fool[N]these old eyes.[FIN][PAU:3C]Surely Milfie guided us[N]here![FIN]...[PAU:3C]There are too many eyes[N]here. Let us go elsewhere[N]and discuss this in[N]detail.[DLY:0][END]"
   },
   {
     "offset": "068FC3",
@@ -754,7 +754,7 @@
     "offset": "06BC3B",
     "kind": "dialog",
     "source": "[DFT]どうであった イゴール[N][PAU:1E]まことに たのもしい少年ではないか[FIN][PAL:2]だんなさま [PAU:1E]おどろきましたな[N][PAU:1E]あの人形には ほとほと[N]手をやいておりましたのに···[FIN][PAL:0]これでこの館も 正しい時を[N]きざむことが できるだろう[N][PAU:1E]ラスク君との やくそくも守れ[N]ようやく 安らかにねむれるな˳[END]",
-    "translation": "[DFT]Well, Igor? [PAU:1E]Was he not a[N]most capable boy?[FIN][PAL:2]Indeed, Master. [PAU:1E]I am[N]astonished. That doll had[N]caused us no end of[N]trouble...[FIN][PAL:0]Now this manor can keep[N]the proper time once more.[N][PAU:1E]Our promise to Biscotte is[N]fulfilled.[FIN]At last, we may rest in[N]peace.[END]"
+    "translation": "[DFT]Well, Igor? [PAU:1E]Was he not a[N]most capable boy?[FIN][PAL:2]Indeed, Master. [PAU:1E]I am[N]astonished. That doll had[N]caused us no end of[N]trouble...[FIN][PAL:0]Now this manor can keep[N]the proper time once more.[N][PAU:1E]Our promise to Biscotti is[N]fulfilled.[FIN]At last, we may rest in[N]peace.[END]"
   },
   {
     "offset": "06BD1C",
@@ -934,7 +934,7 @@
     "offset": "06D06F",
     "kind": "dialog",
     "source": "[DF2]そしてここが[PAL:2] 時計塔[N][PAU:3C]ラスク[PAL:0]という青年が[N]設計·建造してくれたものだ[FIN]客人よ [PAU:28]君が なにごとも恐れずに[N]この館を たんさくすると言うなら[N]私は 君のために道を開こう[N][PAU:3C]さあ [PAU:1E]書物から顔をあげるがいい˳[END]",
-    "translation": "[DF2]And here stands the [PAL:2]Clock[N]Tower[PAL:0], designed and built[N]by a young man named[N][PAL:2]Biscotte[PAL:0].[FIN]Guest, if you would[N]explore this manor without[N]fear, I shall open the way[N]for you.[FIN][PAU:3C]Now, [PAU:1E]look up from this[N]book.[END]"
+    "translation": "[DF2]And here stands the [PAL:2]Clock[N]Tower[PAL:0], designed and built[N]by a young man named[N][PAL:2]Biscotti[PAL:0].[FIN]Guest, if you would[N]explore this manor without[N]fear, I shall open the way[N]for you.[FIN][PAU:3C]Now, [PAU:1E]look up from this[N]book.[END]"
   },
   {
     "offset": "06D134",
@@ -952,13 +952,13 @@
     "offset": "06D2F2",
     "kind": "dialog",
     "source": "[DEF][PAL:2] すばらしき我が日常[N]     第三卷[N][N] ポリンキーはくしゃく·著[FIN]┌ラスク君の作った 時計塔が[N] ついに 完成した[N] おおいに 満足できるできだ[FIN] 時計塔の 最上階には[N] 時計が回ると 動き出す[N] しかけ人形を 置いてくれた[N] 金色のかみをしたかわいい人形だ[FIN] 私は この人形に[N][PAL:3] マームラナ[PAL:2]と 名をつけた[N][PAU:14] イゴールは 変な顔をしていた[N][PAU:14] しっけいな![FIN] ところでラスク君は 美しい石を[N] 我がやしきに かくしたいという[N] そこで 私は···[PAU:3C]おっと[N][PAU:1E] ここで書いては 意味がない˳┘[PAL:0][END]",
-    "translation": "[DEF][PAL:2] My Marvelous Daily Life[N]       Volume Three[N][N]     by Count Chocula[FIN]The Clock Tower Biscotte[N]built is finally complete.[N]I am exceedingly pleased.[FIN]At the top, he placed a[N]mechanical doll that moves[N]as the clock turns, a[N]lovely golden-haired doll.[FIN]I named the doll [PAL:3]Mamurana[PAL:2].[N][PAU:14]Igor made a peculiar face.[N][PAU:14]The insolence![FIN]Biscotte wishes to hide a[N]beautiful stone in my[N]manor. And so I...[FIN][PAU:3C]Oh, no.[PAU:1E] Writing it here[N]would defeat the purpose.[PAL:0][END]"
+    "translation": "[DEF][PAL:2] My Marvelous Daily Life[N]       Volume Three[N][N]     by Count Chocula[FIN]The Clock Tower Biscotti[N]built is finally complete.[N]I am exceedingly pleased.[FIN]At the top, he placed a[N]mechanical doll that moves[N]as the clock turns, a[N]lovely golden-haired doll.[FIN]I named the doll [PAL:3]Mamurana[PAL:2].[N][PAU:14]Igor made a peculiar face.[N][PAU:14]The insolence![FIN]Biscotti wishes to hide a[N]beautiful stone in my[N]manor. And so I...[FIN][PAU:3C]Oh, no.[PAU:1E] Writing it here[N]would defeat the purpose.[PAL:0][END]"
   },
   {
     "offset": "06D432",
     "kind": "dialog",
     "source": "[DEF][PAL:2] すばらしき我が日常[N]     第四卷[N][N] ポリンキーはくしゃく·著[FIN]┌実に この世には[N] 不可解なことが 多いものだ[N] 肉体がはてた 今も[N] 私は こうして書を記している[FIN] 私は ラスク君の石を[N] あの中に かくすべきではなかった[N] 化け物と化したあれのことを思うと[N] 安らかに ねむることもできぬ[FIN] たしかラスク君は あの石を[N] 少年が 取りにくると言っていた[N] その少年とやらは あの化け物を[N] 退治できるのであろうか˳┘[END]",
-    "translation": "[DEF][PAL:2] My Marvelous Daily Life[N]        Volume Four[N][N]     by Count Chocula[FIN]This world is truly filled[N]with mysteries. Even after[N]my body perished, I still[N]write these books.[FIN]I should never have hidden[N]Biscotte's stone inside[N]that doll.[FIN]Now that it has become a[N]monster, I cannot rest in[N]peace.[FIN]Biscotte said a boy would[N]come for the stone. Will[N]that boy be able to defeat[N]the monster?[PAL:0][END]"
+    "translation": "[DEF][PAL:2] My Marvelous Daily Life[N]        Volume Four[N][N]     by Count Chocula[FIN]This world is truly filled[N]with mysteries. Even after[N]my body perished, I still[N]write these books.[FIN]I should never have hidden[N]Biscotti's stone inside[N]that doll.[FIN]Now that it has become a[N]monster, I cannot rest in[N]peace.[FIN]Biscotti said a boy would[N]come for the stone. Will[N]that boy be able to defeat[N]the monster?[PAL:0][END]"
   },
   {
     "offset": "06D582",
@@ -1024,7 +1024,7 @@
     "offset": "06DB27",
     "kind": "dialog",
     "source": "[DEF]だんな樣[N][PAU:1E][PAL:2]ラスク樣[PAL:0]がおっしゃっていたのは[N]あの方のことでしょうか?[FIN][PAL:2][DLY:9]···[DLY:0]どうであろうな?[N][PAU:1E]いずれにせよ 我々は[N]お手なみ拝見を きめこむことと[N]いたそうではないか˳[END]",
-    "translation": "[DEF]Master, [PAU:1E]could this be the[N]one [PAL:2]Biscotte[PAL:0] spoke of?[FIN][PAL:2][DLY:9]...[DLY:0]Who can say? [PAU:1E]Either[N]way, let us watch and see[N]what he can do.[END]"
+    "translation": "[DEF]Master, [PAU:1E]could this be the[N]one [PAL:2]Biscotti[PAL:0] spoke of?[FIN][PAL:2][DLY:9]...[DLY:0]Who can say? [PAU:1E]Either[N]way, let us watch and see[N]what he can do.[END]"
   },
   {
     "offset": "06DB94",
@@ -1078,7 +1078,7 @@
     "offset": "06DE86",
     "kind": "dialog",
     "source": "[DEF]···では この石を[N]我が やしきのいずこかに[N]かくしてほしいと言うわけか?[N][PAL:2]ラスク君?[FIN]お手数かけます はくしゃく[N]このやしきの中でなら[N]安全だと思いまして···[FIN][PAL:0]なに 気にやむことはない[N]そなたには 世話にもなっておる[N]それに 今 ちょうどいい[N]かくし場所を 思いついた˳[END]",
-    "translation": "[DEF]...You wish me to hide[N]this stone somewhere in my[N]manor, [PAL:2]young Biscotte[PAL:0]?[FIN]I apologize for the[N]trouble, Count. I thought[N]it would be safe within[N]your manor...[FIN][PAL:0]Think nothing of it. I am[N]indebted to you. Besides,[N]I have just thought of the[N]perfect hiding place.[END]"
+    "translation": "[DEF]...You wish me to hide[N]this stone somewhere in my[N]manor, [PAL:2]young Biscotti[PAL:0]?[FIN]I apologize for the[N]trouble, Count. I thought[N]it would be safe within[N]your manor...[FIN][PAL:0]Think nothing of it. I am[N]indebted to you. Besides,[N]I have just thought of the[N]perfect hiding place.[END]"
   },
   {
     "offset": "06DF29",
@@ -1150,7 +1150,7 @@
     "offset": "06E3BB",
     "kind": "dialog",
     "source": "[DEF]必要とあらば[N]この おくの部屋へ入られよ[N]そなたならば ラスクの遺產を[N]使うことができよう[FIN]そして 客人よ[N][PAU:1E][PAL:2]人形[PAL:0]には 気をつけられよ[N]あれは 不思誄な力をもって[N]わざわいを もたらすものだ˳[END]",
-    "translation": "[DEF]Enter the room behind me[N]if you have need of it.[N]You should be able to use[N]Biscotte's legacy.[FIN]And, honored guest, [PAU:1E]beware[N]the [PAL:2]doll[PAL:0]. Its mysterious[N]power brings calamity.[END]"
+    "translation": "[DEF]Enter the room behind me[N]if you have need of it.[N]You should be able to use[N]Biscotti's legacy.[FIN]And, honored guest, [PAU:1E]beware[N]the [PAL:2]doll[PAL:0]. Its mysterious[N]power brings calamity.[END]"
   },
   {
     "offset": "06E435",
@@ -1432,13 +1432,13 @@
     "offset": "06F429",
     "kind": "dialog",
     "source": "[PAL:2]ラスク:[N][PAL:0]",
-    "translation": "[PAL:2]Biscotte:[N][PAL:0]"
+    "translation": "[PAL:2]Biscotti:[N][PAL:0]"
   },
   {
     "offset": "06F435",
     "kind": "dialog",
     "source": "[PAL:3]ミルフィ:[N][PAL:0]",
-    "translation": "[PAL:3]Mille:[N][PAL:0]"
+    "translation": "[PAL:3]Milfie:[N][PAL:0]"
   },
   {
     "offset": "06F442",
@@ -1486,7 +1486,7 @@
     "offset": "06F4A0",
     "kind": "dialog",
     "source": "ロボット",
-    "translation": "Robot"
+    "translation": "robot"
   },
   {
     "offset": "06F4A7",
