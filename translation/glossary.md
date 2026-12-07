@@ -22,7 +22,7 @@ keep recurring names and terms consistent across independently edited banks.
 | ティラミス | Tiramisu | Italian dessert. |
 | フラボノ | Dentyne | Chewing-gum reference. |
 | ポロン | Debbie | Snack-brand localization. |
-| ラスク | Biscotti | Italian twice-baked cookie; the Japanese name means “rusk”. |
+| ラスク | Biscotte | Twice-baked bread reference. |
 | ミルフィ | Milfie | Short for mille-feuille; the Japanese reads “mee-roo-fee”. |
 | ポリンキー伯爵 | Count Chocula | Preserves the food-brand and vampire joke. |
 | じいや | Jeeves | Elderly butler/caretaker. |
@@ -31,7 +31,7 @@ keep recurring names and terms consistent across independently edited banks.
 | ローズ | Rose | Mayor’s secretary. |
 | コテツ | Kotetsu | Shady trader and reluctant ally. |
 | ブラックモア | Blackmore | Hacker commander on Bliss. |
-| ナポレオン | Newton | Biscotti and Gateau’s robot. |
+| ナポレオン | Newton | Biscotte and Gateau’s robot. |
 | イゴール | Igor | Count Chocula’s servant and builder. |
 | ドクターG | Doctor G | Chocolat scientist. |
 | 助手A | Assistant A | Doctor G’s assistant. |

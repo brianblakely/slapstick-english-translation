@@ -995,7 +995,7 @@
     "offset": "08D3DF",
     "kind": "dialog",
     "source": "[DEF][TPL:15]姫樣![NAM:0]樣![N]ご無事でなによりです![N]じいは うれしゅうございます[FIN]本当にありがとうございます[N][NAM:0]さま![N]あなたは このショコラ星の[N]恩人でございます![FIN]ティラミス樣のことだけでは[N]ございません[N]あなた樣が持っていた[PAL:2]スクラップ[PAL:0]から[N]大変なことがわかったのです[FIN]おつかれとは 思いますが[N]研究所長から 話があるそうです[N]ぜひ お立ち会いくださいませ˳[END]",
-    "translation": "[DEF][TPL:15]Princess! [NAM:0]! Thank[N]goodness you are safe![FIN]This old man is overjoyed.[FIN]Thank you from my heart,[N][NAM:0]! You are the savior[N]of Planet Chocolat![FIN]And not only because you[N]rescued Lady Tiramisu. We[N]learned something[FIN]astounding from the [PAL:2]scrap[PAL:0][N]you carried.[FIN]You must be tired, but the[N]lab director wishes to[N]speak. Please join us.[END]"
+    "translation": "[DEF][TPL:15]Princess! [NAM:0]! Thank[N]goodness you are safe![FIN]This old man is overjoyed.[FIN]Thank you from the bottom[N]of my heart, [NAM:0]! You[N]are the savior of Planet[N]Chocolat![FIN]And not only because you[N]rescued Lady Tiramisu. We[N]learned something[FIN]astounding from the [PAL:2]scrap[PAL:0][N]you carried.[FIN]You must be tired, but the[N]lab director wishes to[N]speak. Please join us.[END]"
   },
   {
     "offset": "08D4FF",
