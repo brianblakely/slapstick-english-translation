@@ -244,7 +244,10 @@ const shortEntries = [];
 for (const entry of changedEntries) {
   // A handful of strings are preceded by runtime-filled display buffers. In
   // those cases, keep the buffer intact and redirect from the first real text
-  // command instead of from the extracted label.
+  // command instead of from the extracted label. The same applies to strings
+  // the game enters past their first command: the stub goes where the game
+  // starts reading, and the skipped command stays in front of it, so a call at
+  // the label still runs that command and then reads the stub.
   const offset = entry.patchOffset ? hex(entry.patchOffset) : hex(entry.offset);
   const originalLength = entry.kind === "dialog"
     ? scanDialogLength(sourceRom, offset)
@@ -271,6 +274,13 @@ for (const entry of changedEntries) {
   const sourceStubLength = entry.kind === "dialog" ? 5 : 4;
 
   if (originalLength < sourceStubLength) {
+    // Too short for a redirect stub. A console string that still fits, such
+    // as the empty level-0 entry of the equipment level table, stays in place.
+    if (entry.kind === "console" && bytes.length <= originalLength) {
+      bytes.copy(targetRom, offset);
+      targetRom.fill(0x00, offset + bytes.length, offset + originalLength);
+      continue;
+    }
     shortEntries.push({ ...entry, offset, originalLength, bytes });
     continue;
   }

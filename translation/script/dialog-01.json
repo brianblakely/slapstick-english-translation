@@ -510,7 +510,8 @@
     "offset": "01D9FD",
     "kind": "dialog",
     "source": "[DES][POS:A,2][BOX:7,1,2][DLY:1] ビュー·モード ",
-    "translation": "[DES][POS:A,2][BOX:7,1,2][DLY:1] VIEW MODE "
+    "translation": "[POS:A,2][BOX:7,1,2][DLY:1] VIEW MODE ",
+    "patchOffset": "01D9FE"
   },
   {
     "offset": "01DA15",

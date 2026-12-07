@@ -9,27 +9,27 @@
     "machine-create-player-catalog": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "ca4fac325cca26b6f58acaf3e72451ff70e87dded088cc00cfda7f2afa370070"
+      "rgbSha256": "6acb0564113d3e6d9392d2106fe29b31ea5e31c38c18e2a73d076cdbe4a64887"
     },
     "machine-create-robot-catalog": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "2cd87e5c89e51231b6c2ce3aeca8e18a8cc7b4706fc4e114dcf80817fd87f23e"
+      "rgbSha256": "a9e322b7baba29365d91280ba19a22077174eded2249c45c23b3c7da5cefbf1b"
     },
     "machine-create-result": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "8621414d48b60f60ef94db68cdc044b272dedadf83b71419368dc52292c5fe90"
+      "rgbSha256": "7194f181af42815d61d21930c11a2ce312e5dbddb81b29b75854e05b56b774a2"
     },
     "machine-create-never-mind": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "b100c9437b938dd0828d41c2a6bc8ec50becee42d94906467e77ea2f6702f213"
+      "rgbSha256": "bd7eb0e912d8d1aa3c563c178668a4552212343c586bc1af85a75466791bd8a1"
     },
     "machine-combine-inventory": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "6e1516f13f7809a3d3ad6444324c4738e655fd5985c76817ab3e40f76adca2dc"
+      "rgbSha256": "28209e029c7d93b6a487cf8d0accc56fc89240f76750e227038b78f5e58cf02c"
     },
     "machine-combine-result": {
       "width": 256,
@@ -39,7 +39,7 @@
     "machine-recycle-inventory": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "8a6129243d60bd61b9119a46ae6cf59767d9124d403409e16aa83582911067bb"
+      "rgbSha256": "fbf92bfacbb10a1c7dd4af1fbac7b713b20b12700e6e4b9cac790ab7f7c42837"
     },
     "machine-recycle-result": {
       "width": 256,
@@ -179,12 +179,12 @@
     "main-status-robot-2": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "00f2179cc489b2ca6f596d97feef51eb7ce959a7b88e5e217d954dfc6a136654"
+      "rgbSha256": "379cd503b5aba6deb5f989b3718f01154c3cc9f574eb698240ae831925e4d5fb"
     },
     "main-status-robot-3": {
       "width": 256,
       "height": 224,
-      "rgbSha256": "a00c8aae123b5df6a8cb9b1afc3d0c3cb6aaaa4297df763902a60d6282635748"
+      "rgbSha256": "6aa6b25f2de118700e3f447e2277149832b2625c30d5c72544f027407d8e6819"
     },
     "main-config": {
       "width": 256,

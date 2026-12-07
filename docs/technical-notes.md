@@ -148,6 +148,29 @@ begin at the first static text command instead:
 - `09847B` patches from `09849A`
 - `0ADBDC` patches from `0ADBF1`
 
+Two more entries set `patchOffset` (the field behind these redirects) because
+the game enters them past their first command. A stub at the label would leave
+the game reading the stub's last bytes as text:
+
+- `0AC13D` patches from `0AC13F`. The troopers' scene in map 386 calls
+  `COP 1D $C13F` (at `0x0AC253`), skipping the opening `[PAU:3C]`. With the stub
+  at the label, the player saw a blank page after "Our leader sure knows how to
+  take the lead!" and never saw the "Which planet are we targeting next?" line
+  that Trooper C answers.
+- `01D9FD` patches from `01D9FE`. On the three world maps (maps 1–3), Select
+  starts view mode through the actor at `$8B:EF79`. It shows the banner from
+  `$CB:F020` (`LDY #$D9FE`), or from `$CB:F01B` (`LDY #$D9FD`) when a
+  location's name window is open, so that `[DES]` closes it first. The `[DES]`
+  byte stays at `01D9FD` ahead of the stub, so both calls reach the English.
+  With the stub at the label, Select showed no banner and wrote garbage tiles
+  over the map's location markers.
+
+A search of the original ROM for `COP 1D`, `COP 1F` and `COP 20` text calls
+and for `LDY #addr` before `JSL $849E58` found no other call that enters a
+translated string after its start. The other byte matches that point inside
+translated strings sit in graphics, instruction operands or text, not in
+scripts.
+
 ## Interpreter hooks
 
 The dialogue `CF` handler at `0x049FF9` retains its recursive behavior but is
@@ -272,6 +295,15 @@ nested name is padded by `floor((26 - width) / 2)` columns, and the validator
 enforces that centering. The player's variable-length home label uses the fixed
 name `Your House` so it remains centered for every chosen player name.
 
+Gateau's offscreen line `0x0ADA57`, in map 408 (Gateau's Room), is the only
+entry that adds a row to a custom box. The Japanese uses a one-row, 24-column
+box (`[POS:4,16][BOX:C,1,0]`). 王子様 there is a sarcastic "Prince Charming"
+aimed at Rask for rescuing the princess, and "That's as far as you go, Prince
+Charming." needs two rows. The English box is `[BOX:C,2,0]` at `[POS:4,14]`,
+one text row higher, so its bottom edge stays where the Japanese box ends
+rather than at the last lines of the screen. The engine restores the map under
+the taller box when the line closes.
+
 The configuration screen uses hard-coded tile positions rather than measuring
 its labels. Message-speed choices occupy three-column slots beginning at
 columns 9, 15, and 21; sound choices occupy four-column slots beginning at
@@ -300,6 +332,21 @@ full name `THUNDER` replaces `THDR SWD` without changing the field width. The
 validator reserves the icon cell on every equipment name and enforces dynamic
 icon/name pairing, plus icon/level/name order wherever separate table calls are
 used.
+
+Only items below `0x22`, Sword through Bomb, have levels. The routine that
+adds equipment to the robot items (`$C7:F60A`) gives only those level 1, and a
+battle level-up (`$C3:B372`) raises only those. Shield, Pack, and Boots stay at
+level 0. The console level table at `0x01F74C` points level 0 at a one-space
+string at `0x01F760`. In the Japanese order the level followed the name, so
+that space was invisible. Between the icon and the name it left a gap after
+every shield and pack in the robot status screen, and after all three
+families in the item boxes of the robot equipment screen and the Invention
+Machine. The status screen's Boots row has no level call, so it already read
+`[icon][name]`. The English entry is `[NUL]`, an empty string, so every
+level-0 display reads `[icon][name]`. The string is too short for a redirect
+stub, so the build writes it in place, and the validator requires it to stay
+empty. NONE, Rask's items, and the Create catalog's weapons are also shown at
+level 0, so they lose the gap as well.
 
 The equipment glyphs occupy console character codes `0x3B` through `0x47`,
 which were unused kana in the English script. They are hand-drawn, one-color

@@ -59,6 +59,11 @@ const ENERGY_LABEL = "ℇ℞⅁";
 const NONTERMINAL_ABBREVIATIONS = new Set(["Dr.", "Jr.", "Mr.", "Mrs.", "Ms.", "Prof.", "Sr.", "St."]);
 const EQUIPMENT_NAME_TABLE = "@string_list_01F774";
 const EQUIPMENT_LEVEL_TABLE = "@string_list_01F74C";
+// The level table's entry for level 0, which means the item has no level. The
+// game levels only items below 0x22 (Sword through Bomb), so Shield, Pack, and
+// Boots always show this entry. It must draw nothing, or they read with a gap
+// between the icon and the name.
+const EQUIPMENT_LEVEL_ZERO_OFFSET = "01F760";
 const CONFIG_OPTION_LAYOUTS = new Map([
   ["01E9EA", { columns: 26, slots: [[9, 3], [15, 3], [21, 3]] }],
   ["01EA0B", { columns: 26, slots: [[9, 4], [15, 4]] }],
@@ -388,6 +393,10 @@ function validateConsoleEquipmentIcons(entry, location) {
   const expected = EQUIPMENT_ICON_BY_OFFSET.get(entry.offset);
   if (expected && icons.length !== 0) {
     errors.push(`${location}: equipment name must not embed its dynamically rendered ${expected} icon`);
+  }
+
+  if (entry.offset === EQUIPMENT_LEVEL_ZERO_OFFSET && visibleText(entry.translation) !== "") {
+    errors.push(`${location}: level 0 must draw nothing, so unleveled equipment reads [icon][name]`);
   }
 
   for (const match of entry.translation.matchAll(/\[EICON:([^\]]*)\]/g)) {

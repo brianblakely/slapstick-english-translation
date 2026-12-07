@@ -33,11 +33,9 @@ The Japanese name may refer to a pastry or the show
 "Little Pollon." "Debbie" preserves the snack-brand
 naming theme in English.
 
-## ラスク Rusk Biscotti
-A rusk is a twice-baked bread. "Biscotti," the
-Italian twice-baked cookie, keeps that reference
-while reading as a name, and sits well beside the
-Italian "Tiramisu".
+## ラスク Rusk Biscotte
+This is similar to biscotti. "Biscotte" preserves
+the baked-bread reference while reading as a name.
 
 ## ミルフィ Mirufi Milfie
 This is in reference to the french pastry
