@@ -288,6 +288,19 @@ or scrolling changes the apparent source-line count. Side-by-side choices, such
 as the Invention Machine's `Make it` and `Never mind`, must also leave columns 0
 and 12 blank because the stock cursor is drawn there.
 
+Scripted cutscenes open a custom box with one text call, then clear and refill
+it with later calls. Examples are the opening narration, the ending in the
+Tetron room (map 371), and the arrival at the Hacker Fortress (map 355). The
+later strings begin `[CLR]` followed by `DLY` and `SFX`, and they carry no `BOX`
+of their own. So each one declares the box it inherits as `layout`: 24×3 for
+the ending and 24×4 for the arrival. Without a layout, the tools checked these
+strings against the 26-column default box, and the game wrapped 25- and
+26-column lines mid-word at the real box's edge. On a page with a speaker label,
+the label takes one of the rows, and a page with one row too many scrolled the
+label off the top. The validator requires a layout on every such string. These
+scenes advance on timers, so the reflow tool's `[FIN]` page breaks, which wait
+for a button, cannot make the text fit. Overlong lines are rewritten instead.
+
 Map names at `0x06F910` through `0x06FD89` are nested inside the one-row
 location banner. The English banner uses a 14-tile box (28 English columns),
 with one fixed margin column on either side of a 26-column label area. Each
@@ -548,6 +561,75 @@ Battle damage uses two special 8x8 tiles for the zero-damage indicator. The
 build expands the stock Quintet-LZ battle bitmap at `0x132D06`, replaces the
 Japanese `スカ` tiles with paired `MI`/`SS` glyphs, recompresses the bitmap into
 its original slot, and verifies an exact decompression round trip.
+
+The ending has two closing titles. Before the credits, map 374 shows a rainbow
+`THE END` card. After them, map 190 loads a second time, the heroes fly off
+through space, and a cyan `おしまい` ("the end") stays in the lower right.
+Robotrek shows `END` there, in the kana's cyan, and the build does the same.
+
+Both titles are sprites from one sheet of 256 4bpp tiles, 16 per row, in a
+Quintet LZ stream at PC `0x1246B5`. A second stream at PC `0x16648D` holds the
+sheet's animations. The only pointers to either are in two sprite-set records
+in bank `$82`: `$82:E07F`, used by actors in maps 372-374, and `$82:E091`, used
+by the actor that shows the kana. That actor is in map 190's list at PC
+`0x02A92C`, and its script is at `$84:DD0C`. The loader at `$80:FBEE` reads a
+record in three parts:
+
+- The animations: a pointer and two more bytes. The stream is expanded to
+  `$7E:7000` and up.
+- The palettes: a flag byte whose low six bits are the data's first index, a
+  pointer, then a source index, a count, and a destination index, all in units
+  of eight colors. The colors are copied from ROM to the sprite palettes at
+  `$7E:3900`. With flag `40`, each piece's palette is moved from the source
+  index to the destination index.
+- The graphics: a source, a destination, a cell count, and a pointer. A cell is
+  16x16, and the source and destination are each half the number of a cell's
+  top-left tile. The sheet is expanded to `$7E:5000` and copied to the sprite
+  tiles one row of cells at a time.
+
+`$82:E091` loads ten cells starting at sheet tile `82`: the card's `T`, `H`,
+`E`, `E`, `N`, and `D`, then the four kana. It also loads both of their
+palettes, as sprite palettes 2 and 3.
+
+The animation data opens with a table of 16-bit offsets: one per animation,
+then the offset of the first frame. An animation is a list of duration and
+frame-offset words that ends in `FFFF`. A frame is four extents around the
+actor's position (left, right, up, down), two four-byte boxes that are the same
+in every frame of this data, a piece count, and seven bytes per piece: size, x,
+x when mirrored, y, y when flipped, sheet tile, and attributes. The pass at
+`$80:FEF8` walks the frames in order, up to an `FFFF`, to move each piece's
+tile and palette to where the record loaded them. Animation 5 is the card, and
+animation 6 is the kana: four cells 32 pixels apart, in the last frame of the
+data. The kana actor's script waits for `$09C4`, which the last hero sets on
+leaving the screen, and then plays animation 6 (`COP 80 06`).
+
+The build changes the sheet and that one frame:
+
+- Robotrek's `END` is the card's first `E`, its `N`, and its `D` (sheet tiles
+  `86`, `8A`, and `8C`) in the kana's palette. The card's eight gradient colors
+  (indices 1-8) become the kana's cyan (index 8), and its two edge tones
+  (indices 9 and A) become that palette's two darkest blues (indices 1 and 2).
+  The build makes the three cells from the sheet's own tiles and writes them
+  over the first three kana cells (tiles `8E`, `A0`, and `A2`). It blanks the
+  fourth (`A4`).
+- The frame becomes three adjoining cells with extents of 24 pixels instead of
+  56. The actor stands at the frame's bottom center, pixel (184, 208), so `END`
+  is centered where the kana were. The frame is seven bytes shorter, which
+  only moves the `FFFF` that ends the data.
+
+Both streams are recompressed into their stock slots: the sheet takes 3,910 of
+4,137 bytes and the animations 536 of 541. The builder verifies both stock
+streams and the round trip, and pins the digest of the three new cells. Those
+cells, and the screen the patched game draws, match the `END` in
+[Robotrek's last ending screenshot](https://www.vgmuseum.com/end/snes/b/robtrek-64.gif)
+pixel for pixel. Every other frame of the ending and credits is unchanged,
+except that a map load that expands the new streams can finish one frame
+sooner.
+
+A scenario for map 190 with flag `0x32D` set plays the closing scene on load,
+and `END` appears about 680 frames later. Map 190's script sets that flag on
+its first pass, as it leaves for the staff roll, and the flag is what sends
+the second pass to this scene instead.
 
 ## Checkpoint-free scenario entry
 

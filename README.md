@@ -220,6 +220,7 @@ change, accept it with `npm run test:menus -- --update-baselines`.
   displays leveled equipment as icon, level, then name.
 - Replaces the Japanese menu exit graphic with Robotrek's English `END` icon.
 - Reletters the Rust-Off bottle's Japanese `サビ` label as `OIL`.
+- Replaces the `おしまい` that follows the credits with Robotrek's cyan `END`.
 - Reflows prose at word boundaries and validates custom dialogue-box sizes.
 - Recalculates the SNES checksum and verifies both generated patches by
   applying them in memory and comparing every output byte.

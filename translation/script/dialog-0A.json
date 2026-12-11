@@ -1662,18 +1662,30 @@
     "offset": "0AFA09",
     "kind": "dialog",
     "source": "[CLR][SFX:0][DLY:6][TPL:2]そ·[PAU:1E]そんなのではないぞ![N]···[PAU:14]だが···[PAU:1E]とにかくだな[N][PAU:1E]は·はやく 行こう![PAU:64][DES]",
-    "translation": "[CLR][SFX:0][DLY:6][TPL:2]Th-[PAU:1E]that is not it![N]...[PAU:14]But...[PAU:1E] Never mind that![N][PAU:1E]L-let's hurry![PAU:64][DES]"
+    "translation": "[CLR][SFX:0][DLY:6][TPL:2]Th-[PAU:1E]that is not it![N]...[PAU:14]But...[PAU:1E] Never mind![N][PAU:1E]L-let's hurry![PAU:64][DES]",
+    "layout": {
+      "columns": 24,
+      "rows": 4
+    }
   },
   {
     "offset": "0AFAB7",
     "kind": "dialog",
     "source": "[CLR][SFX:0][DLY:6][TPL:4]つべこべ うるさい男ね![N]はやくしないと[N]特ダネが にげちゃうわ!![PAU:64][DES]",
-    "translation": "[CLR][SFX:0][DLY:6][TPL:4]What a whiny man! If we[N]don't hurry, the scoop[N]will get away!![PAU:64][DES]"
+    "translation": "[CLR][SFX:0][DLY:6][TPL:4]What a whiny man! If we[N]don't hurry, the scoop[N]will get away!![PAU:64][DES]",
+    "layout": {
+      "columns": 24,
+      "rows": 4
+    }
   },
   {
     "offset": "0AFB28",
     "kind": "dialog",
     "source": "[CLR][SFX:0][DLY:6][TPL:3]···ったく なんて女だよっ[N][PAU:1E]だいたい 特ダネのにおいって[N]どんな においだよっ!?[PAU:78][DES]",
-    "translation": "[CLR][SFX:0][DLY:6][TPL:3]...What a woman! [PAU:1E]And what[N]does a scoop even smell[N]like?![PAU:78][DES]"
+    "translation": "[CLR][SFX:0][DLY:6][TPL:3]...Geez, what a woman![PAU:1E][N]What does a scoop even[N]smell like?![PAU:78][DES]",
+    "layout": {
+      "columns": 24,
+      "rows": 4
+    }
   }
 ]

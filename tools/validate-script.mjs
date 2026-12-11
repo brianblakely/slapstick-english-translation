@@ -14,6 +14,13 @@ const LOCATION_LABEL_START = 0x06f910;
 const LOCATION_LABEL_END = 0x06fd89;
 const LOCATION_LABEL_LAYOUT = { columns: 26, rows: 1 };
 const LOCATION_BANNER_OFFSETS = new Set(["06F54B", "06F55D", "06F56F"]);
+// Scripted cutscene text (the opening, the ending, the spaceship argument)
+// opens a custom box with one call, then clears and refills it with later
+// calls whose strings begin `[CLR]` plus `DLY` and `SFX`. Those strings carry
+// no BOX of their own, so without a declared layout they would be checked
+// against the 26-column default box, and the game would wrap any longer line
+// mid-word at the real box's edge.
+const CUTSCENE_CONTINUATION = /^\[CLR\](?:\[DLY:[0-9A-F]+\]\[SFX:0\]|\[SFX:0\]\[DLY:[0-9A-F]+\])/i;
 const DIALOG_LABEL_RANGES = [
   {
     start: 0x01d08a,
@@ -219,6 +226,9 @@ for (const filename of files) {
       errors.push(`${location}: location banner must provide 28 English columns`);
     }
     if (entry.kind === "dialog") {
+      if (CUTSCENE_CONTINUATION.test(entry.translation) && !entry.layout) {
+        errors.push(`${location}: cutscene text continues an earlier custom box; declare its layout`);
+      }
       validateDialogLabel(entry, location);
       validateDialogLayout(entry.translation, location, entry.layout ?? inferredLayout(entry));
       validateIndentedContinuations(entry, location);

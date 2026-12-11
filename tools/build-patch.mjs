@@ -90,6 +90,26 @@ const ITEM_ICON_TILEMAPS_POINTER = 0x0c80b2;
 // the stream moves to the lower, non-text half of expanded bank D8.
 const ITEM_ICON_TILEMAPS_TARGET = 0x180100;
 const ITEM_ICON_TILEMAPS_SLOT_LENGTH = 0x400;
+// The ending's sprite sheet: 256 4bpp tiles, 16 per row, Quintet LZ
+// compressed. Its sprites are 16x16 cells of four tiles. It holds the rainbow
+// THE END card shown before the credits and the cyan おしまい ("the end") that
+// stays on screen after them.
+const ENDING_SHEET_START = 0x1246b5;
+const ENDING_SHEET_END = 0x1256de;
+const ENDING_SHEET_SHA256 = "ddcf076de67340be8d35224b896dac2c6957ee1ed541434c818e76a10db35e24";
+// Top-left tiles of the card's E, N, and D cells and of the four kana cells.
+const ENDING_CARD_LETTER_CELLS = [0x86, 0x8a, 0x8c];
+const ENDING_KANA_CELLS = [0x8e, 0xa0, 0xa2, 0xa4];
+// Card color index to kana palette index: 0 is transparent, 1-8 are the
+// card's gradient, and 9 and A are its two edge tones.
+const ENDING_CARD_TO_KANA_COLORS = "08888888812";
+const ENDING_END_CELLS_TARGET_SHA256 = "18c62891cafc27b8d110054b6af2cb67e0debecfb700550516a48c5b3b57de47";
+// The sheet's animations, also Quintet LZ compressed. Animation 6 draws the
+// kana, and its one frame is the last in the data.
+const ENDING_ANIMATIONS_START = 0x16648d;
+const ENDING_ANIMATIONS_END = 0x1666aa;
+const ENDING_ANIMATIONS_SHA256 = "f03e5e8fae050d4e59652cfbade3057ae0eb1d7a67121599b1587a8ab28d142b";
+const ENDING_KANA_ANIMATION = 6;
 const DIALOG_BASE_MODE_COMMANDS = new Set(["NAM", "TBL", "NUM", "STR", "DEC", "TPL", "E2"]);
 // Two-byte glyphs kept from the stock 12-pixel sheet: two blank spacer cells,
 // and the equipment "Lv" mark with its 1-9 numerals.
@@ -453,6 +473,7 @@ installConsoleFont(targetRom);
 installMenuExitIcon(targetRom, menuExitIcon);
 installRustOffIcon(targetRom, rustOffIcon);
 installScrapNumberIcons(targetRom, scrapIcons);
+installEndingLettering(targetRom);
 installConsoleEquipmentIconTable(targetRom);
 installConsoleEquipmentLabelTable(targetRom);
 installInterpreterHooks(targetRom);
@@ -1369,6 +1390,122 @@ function installScrapNumberIcons(rom, asset) {
   }
   compressed.copy(rom, ITEM_ICON_TILEMAPS_TARGET);
   packMapResourcePointer(ITEM_ICON_TILEMAPS_TARGET).copy(rom, ITEM_ICON_TILEMAPS_POINTER);
+}
+
+function installEndingLettering(rom) {
+  // After the credits the heroes fly off and a cyan おしまい ("the end") stays
+  // in the lower right. Robotrek shows END there: the E, N, and D of the
+  // rainbow THE END card that precedes the credits, in the kana's cyan. The
+  // Japanese sheet holds that card too, so the same letters come from its own
+  // cells. The card's eight gradient steps become the kana's cyan, and its
+  // two edge tones become the two darkest blues of the kana's palette.
+  const sheetLength = ENDING_SHEET_END - ENDING_SHEET_START;
+  const sheet = expandQuintetLz(sourceRom, ENDING_SHEET_START, sheetLength);
+  if (sheet.length !== 0x2000 || sha256(sheet) !== ENDING_SHEET_SHA256) {
+    throw new Error("Unexpected ending sprite sheet at 0x1246B5");
+  }
+  const letterTiles = ENDING_CARD_LETTER_CELLS.map((cell) => {
+    const pixels = sheetCellPixels(sheet, cell).map((row) => [...row].map((pixel) => {
+      const color = ENDING_CARD_TO_KANA_COLORS[Number.parseInt(pixel, 16)];
+      if (color === undefined) {
+        throw new Error(`Ending card cell ${cell.toString(16)} uses color index ${pixel}`);
+      }
+      return color;
+    }).join(""));
+    const icon = { width: 16, height: 16, pixels };
+    return [0, 1, 2, 3].map((quadrant) => indexedIconTile(icon, quadrant));
+  });
+  if (sha256(Buffer.concat(letterTiles.flat())) !== ENDING_END_CELLS_TARGET_SHA256) {
+    throw new Error("Ending END cells do not match the pinned art");
+  }
+  // E, N, and D take the first three kana cells. The fourth is cleared.
+  for (const [index, cell] of ENDING_KANA_CELLS.entries()) {
+    for (const [quadrant, offset] of sheetCellTileOffsets(cell).entries()) {
+      if (index < letterTiles.length) letterTiles[index][quadrant].copy(sheet, offset);
+      else sheet.fill(0x00, offset, offset + 0x20);
+    }
+  }
+  const compressedSheet = compactQuintetLz(sheet);
+  if (compressedSheet.length > sheetLength) {
+    throw new Error(
+      `English ending sprite sheet needs ${compressedSheet.length} bytes but has ${sheetLength}`,
+    );
+  }
+  if (!expandQuintetLz(compressedSheet, 0, compressedSheet.length).equals(sheet)) {
+    throw new Error("Ending sprite sheet compression did not round-trip");
+  }
+
+  const animationsLength = ENDING_ANIMATIONS_END - ENDING_ANIMATIONS_START;
+  const animations = expandQuintetLz(sourceRom, ENDING_ANIMATIONS_START, animationsLength);
+  if (sha256(animations) !== ENDING_ANIMATIONS_SHA256) {
+    throw new Error("Unexpected ending animations at 0x16648D");
+  }
+  // The data opens with one 16-bit offset per animation. An animation is a
+  // list of duration and frame-offset words that ends in FFFF. A frame is
+  // four extents around the actor's position (left, right, up, down), two
+  // four-byte boxes that every frame of this data shares, a piece count, and
+  // seven bytes per piece: size (1 is 16x16), x, x when mirrored, y, y when
+  // flipped, sheet tile, and attributes. Attributes 08 select the kana's
+  // palette. The actor stands at the frame's bottom center.
+  const frame = (halfWidth, pieces) => Buffer.from([
+    halfWidth, halfWidth, 0x10, 0x00,
+    0xf8, 0xf0, 0x01, 0x01, 0xf8, 0xf0, 0x10, 0x10,
+    pieces.length,
+    ...pieces.flatMap(([x, cell]) => [0x01, x, halfWidth * 2 - 0x10 - x, 0x00, 0x00, cell, 0x08]),
+    0xff, 0xff,
+  ]);
+  const frameOffset = animations.readUInt16LE(
+    animations.readUInt16LE(ENDING_KANA_ANIMATION * 2) + 2,
+  );
+  // The kana are four cells 32 pixels apart. The engine walks the frames in
+  // order up to the FFFF that ends them, and this frame is the last, so a
+  // shorter frame only moves that end marker.
+  const kanaFrame = frame(0x38, ENDING_KANA_CELLS.map((cell, index) => [index * 0x20, cell]));
+  if (!animations.subarray(frameOffset).equals(kanaFrame)) {
+    throw new Error("Unexpected ending kana frame");
+  }
+  // END is three adjoining cells, centered where the kana were.
+  const endFrame = frame(
+    0x18,
+    ENDING_KANA_CELLS.slice(0, letterTiles.length).map((cell, index) => [index * 0x10, cell]),
+  );
+  const englishAnimations = Buffer.concat([animations.subarray(0, frameOffset), endFrame]);
+  const compressedAnimations = compactQuintetLz(englishAnimations);
+  if (compressedAnimations.length > animationsLength) {
+    throw new Error(
+      `English ending animations need ${compressedAnimations.length} bytes but have ${animationsLength}`,
+    );
+  }
+  if (!expandQuintetLz(compressedAnimations, 0, compressedAnimations.length).equals(englishAnimations)) {
+    throw new Error("Ending animation compression did not round-trip");
+  }
+
+  compressedSheet.copy(rom, ENDING_SHEET_START);
+  compressedAnimations.copy(rom, ENDING_ANIMATIONS_START);
+}
+
+function sheetCellTileOffsets(cell) {
+  // A 16x16 cell of a 16-tile-wide 4bpp sheet, named by its top-left tile:
+  // top-left, top-right, bottom-left, bottom-right.
+  return [cell, cell + 0x01, cell + 0x10, cell + 0x11].map((tile) => tile * 0x20);
+}
+
+function sheetCellPixels(sheet, cell) {
+  // The inverse of indexedIconTile: sixteen rows of sixteen hex color indices.
+  const pixels = Array.from({ length: 16 }, () => Array(16).fill(0));
+  for (const [quadrant, offset] of sheetCellTileOffsets(cell).entries()) {
+    const tileX = (quadrant & 1) * 8;
+    const tileY = (quadrant >>> 1) * 8;
+    for (let y = 0; y < 8; y += 1) {
+      for (let x = 0; x < 8; x += 1) {
+        for (let plane = 0; plane < 4; plane += 1) {
+          const byte = sheet[offset + y * 2 + (plane >>> 1) * 0x10 + (plane & 1)];
+          pixels[tileY + y][tileX + x] |= ((byte >>> (7 - x)) & 1) << plane;
+        }
+      }
+    }
+  }
+  return pixels.map((row) => row.map((pixel) => pixel.toString(16)).join(""));
 }
 
 function packMapResourcePointer(pcOffset) {
